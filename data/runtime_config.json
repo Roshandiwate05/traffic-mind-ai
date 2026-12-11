@@ -1,0 +1,125 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "serial_port": null,
+  "serial_baud": 115200,
+  "output_mode": "virtual",
+  "input_source": "simulation",
+  "scenario": "balanced",
+  "sim_speed": 1.0,
+  "supabase_url": null,
+  "supabase_anon_key": null,
+  "control": {
+    "green_min": 6.0,
+    "green_max": 30.0,
+    "yellow": 3.0,
+    "all_red": 2.0,
+    "fixed_green": 15.0,
+    "w_count": 1.0,
+    "w_queue": 1.5,
+    "w_wait": 0.8,
+    "hysteresis": 1.25,
+    "startup_lost": 1.0,
+    "headway": 2.0,
+    "starvation_limit": 45.0,
+    "emergency_hold": 12.0,
+    "emergency_cooldown": 10.0,
+    "emergency_policy": "require_operator",
+    "emergency_default_approach": "N",
+    "direction_timeout": 20.0,
+    "priority_scope": "approach",
+    "controller": "adaptive"
+  },
+  "siren": {
+    "sample_rate": 16000,
+    "window_s": 2.0,
+    "hop_s": 0.5,
+    "threshold": 0.8,
+    "ema_alpha": 0.5,
+    "confirm_windows": 3,
+    "cooldown_s": 15.0
+  },
+  "vision": {
+    "weights": "models/vehicle/yolov8n.pt",
+    "imgsz": 640,
+    "conf": 0.3,
+    "iou": 0.5,
+    "target_fps": 10.0,
+    "stationary_px": 6.0,
+    "queue_min_stationary_s": 1.5,
+    "zones": {
+      "N": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          0.55,
+          0.42
+        ],
+        [
+          0.45,
+          0.42
+        ]
+      ],
+      "S": [
+        [
+          0.45,
+          0.58
+        ],
+        [
+          0.55,
+          0.58
+        ],
+        [
+          0.7,
+          1.0
+        ],
+        [
+          0.3,
+          1.0
+        ]
+      ],
+      "E": [
+        [
+          0.58,
+          0.45
+        ],
+        [
+          1.0,
+          0.3
+        ],
+        [
+          1.0,
+          0.7
+        ],
+        [
+          0.58,
+          0.55
+        ]
+      ],
+      "W": [
+        [
+          0.0,
+          0.3
+        ],
+        [
+          0.42,
+          0.45
+        ],
+        [
+          0.42,
+          0.55
+        ],
+        [
+          0.0,
+          0.7
+        ]
+      ]
+    }
+  }
+}
